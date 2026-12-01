@@ -1,0 +1,1219 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="no-js">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- CSP de reserva para hospedagens que não aceitam headers HTTP.
+         Na Vercel, a política completa (incluindo frame-ancestors) é enviada pelo vercel.json. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+
+    <title>Antônio Vitório | Engenharia de Computação, Tecnologia e Dados</title>
+    <meta name="description" content="Conheça a trajetória de Antônio Vitório Silva dos Santos, estudante de Engenharia de Computação, com experiências em desenvolvimento de software, engenharia de dados, automação e gestão.">
+    <meta name="author" content="Antônio Vitório Silva dos Santos">
+    <meta name="theme-color" content="#14243A">
+    <link rel="canonical" href="https://antonio-vitorio-portfolio.vercel.app/">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="profile">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:site_name" content="Antônio Vitório">
+    <meta property="og:title" content="Antônio Vitório | Engenharia de Computação, Tecnologia e Dados">
+    <meta property="og:description" content="Desenvolvimento de software, engenharia de dados, automação e gestão. Portfólio de Antônio Vitório Silva dos Santos.">
+    <meta property="og:url" content="https://antonio-vitorio-portfolio.vercel.app/">
+    <meta property="og:image" content="https://antonio-vitorio-portfolio.vercel.app/assets/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Monograma AV e o texto Antônio Vitório — Engenharia de Computação, Tecnologia e Dados">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <!-- Ícones -->
+    <link rel="icon" href="assets/logo/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="assets/logo/favicon-32.png" sizes="32x32" type="image/png">
+    <link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png">
+
+    <!-- Fontes locais (pré-carregadas) -->
+    <link rel="preload" href="assets/fonts/space-grotesk-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+
+    <!-- Estilos: identidade → componentes → responsividade -->
+    <link rel="stylesheet" href="css/identidade-visual.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <script src="js/script.js" defer></script>
+</head>
+<body>
+
+<!-- ======================================================================
+     Biblioteca de símbolos SVG (monograma e ícones), reutilizada com <use>.
+     ====================================================================== -->
+<svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="av-mark" viewBox="0 0 48 48">
+        <!-- Monograma AV: um traço contínuo (Λ + V) que compartilha a diagonal central,
+             com nós nos vértices — referência a fluxos, redes e dados. -->
+        <path d="M8 36 L18 12 L28 36 L38 12" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M11.6 28 H22.6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+        <circle cx="18" cy="12" r="3.4" class="av-node"/>
+        <circle cx="28" cy="36" r="3.4" class="av-node"/>
+    </symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 6.5 12 13l8.5-6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.6 3.5h2.6l1.4 4-2 1.4a12 12 0 0 0 6.5 6.5l1.4-2 4 1.4v2.6a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor"/></symbol>
+    <symbol id="i-profile" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 10.5V16M8 7.8v.2M11.5 16v-3.2a2.3 2.3 0 0 1 4.6 0V16M11.5 10.5V16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="M8.5 7 3.5 12l5 5M15.5 7l5 5-5 5M13.5 4.5l-3 15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7.5" ry="2.8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M4.5 6v6c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8V6M4.5 12v6c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8v-6" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+    <symbol id="i-web" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 9h18M6.5 6.8h.01M9 6.8h.01" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20h16M7 16v-5M12 16V7M17 16v-8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+    <symbol id="i-flow" viewBox="0 0 24 24"><rect x="3" y="4" width="6" height="5" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="15" y="15" width="6" height="5" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6 9v4.5a2 2 0 0 0 2 2h7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+    <symbol id="i-loop" viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 0 1-13 5.1M4.5 12a7.5 7.5 0 0 1 13-5.1M17.5 3.5v3.4h-3.4M6.5 20.5v-3.4h3.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m8 12.3 2.7 2.7L16.2 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3.5 8.5 4.5L12 12.5 3.5 8 12 3.5ZM3.5 12 12 16.5l8.5-4.5M3.5 16 12 20.5l8.5-4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3.5 19 6v5.5c0 4.3-3 7.7-7 9-4-1.3-7-4.7-7-9V6l7-2.5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m9 12 2.2 2.2L15.5 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-kanban" viewBox="0 0 24 24"><rect x="3.5" y="4" width="4.5" height="12" rx="1" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="9.75" y="4" width="4.5" height="8" rx="1" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="16" y="4" width="4.5" height="15" rx="1" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="9" cy="10" r="1.8" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="m4 17.5 5-4.5 3.5 3 3-2.5 4.5 4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></symbol>
+    <symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.8" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></symbol>
+    <symbol id="i-zoom" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m15 15 5 5M8 10.5h5M10.5 8v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+</svg>
+
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+<!-- ======================================================================
+     HEADER
+     ====================================================================== -->
+<header class="site-header" data-header>
+    <div class="container site-header__inner">
+        <a class="brand" href="#inicio" aria-label="Antônio Vitório — voltar ao início">
+            <svg class="brand__mark" aria-hidden="true"><use href="#av-mark"/></svg>
+            <span class="brand__text">
+                <span class="brand__name">Antônio Vitório</span>
+                <span class="brand__tag">Engenharia de Computação | Tecnologia e Dados</span>
+            </span>
+        </a>
+
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-principal" data-menu-toggle>
+            <span class="menu-toggle__bars" aria-hidden="true"><span></span><span></span></span>
+            <span class="menu-toggle__label">Menu</span>
+        </button>
+
+        <nav class="site-nav" id="menu-principal" aria-label="Navegação principal" data-menu>
+            <ul class="site-nav__list">
+                <li><a class="site-nav__link" href="#inicio">Início</a></li>
+                <li><a class="site-nav__link" href="#sobre">Sobre</a></li>
+                <li><a class="site-nav__link" href="#experiencia">Experiência</a></li>
+                <li><a class="site-nav__link" href="#projetos">Projetos</a></li>
+                <li><a class="site-nav__link" href="#tecnologias">Tecnologias</a></li>
+                <li><a class="site-nav__link" href="#formacao">Formação</a></li>
+                <li><a class="site-nav__link" href="#contato">Contato</a></li>
+            </ul>
+            <a class="button button--primary button--sm site-nav__cta" href="#contato">
+                Entrar em contato
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+            </a>
+        </nav>
+    </div>
+</header>
+
+<main id="conteudo" tabindex="-1">
+
+    <!-- ==================================================================
+         HERO
+         ================================================================== -->
+    <section class="hero" id="inicio" aria-labelledby="hero-titulo">
+        <div class="container hero__grid">
+            <div class="hero__content">
+                <p class="hero__name">Antônio Vitório Silva dos Santos</p>
+                <p class="hero__role">
+                    <span>Engenharia de Computação</span>
+                    <span>Desenvolvimento</span>
+                    <span>Dados</span>
+                    <span>Gestão</span>
+                </p>
+                <h1 class="hero__title" id="hero-titulo">
+                    Transformando desafios em <em>soluções</em> através da tecnologia.
+                </h1>
+                <p class="hero__lead">
+                    Estudante de Engenharia de Computação pela Universidade Federal de Sergipe, com experiência em
+                    desenvolvimento de software, engenharia de dados, automação de processos e gestão. Atuo na construção
+                    de soluções tecnológicas, unindo conhecimento técnico, pensamento crítico e visão estratégica.
+                </p>
+                <div class="hero__actions">
+                    <a class="button button--primary" href="#projetos">
+                        Conhecer os projetos
+                        <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+                    </a>
+                    <a class="button button--ghost" href="#contato">Entrar em contato</a>
+                </div>
+            </div>
+
+            <div class="hero__visual">
+                <!-- Diagrama decorativo: estrutura de nós e conexões (engenharia, dados, gestão) -->
+                <svg class="hero__diagram" viewBox="0 0 520 620" aria-hidden="true" focusable="false">
+                    <g class="diagram-lines">
+                        <path d="M40 120 H150 V60 H330"/>
+                        <path d="M480 180 H420 V300 H500"/>
+                        <path d="M20 470 H110 V560 H300"/>
+                        <path d="M330 60 V20"/>
+                        <path d="M500 300 V420 H470"/>
+                    </g>
+                    <g class="diagram-nodes">
+                        <circle cx="40" cy="120" r="5"/>
+                        <circle cx="330" cy="60" r="5"/>
+                        <circle cx="480" cy="180" r="5"/>
+                        <circle cx="500" cy="300" r="5"/>
+                        <circle cx="20" cy="470" r="5"/>
+                        <circle cx="300" cy="560" r="5"/>
+                        <circle cx="470" cy="420" r="5"/>
+                    </g>
+                </svg>
+
+                <!-- FOTO PRINCIPAL
+                     Substitua o arquivo em assets/images/profile/foto-principal.webp
+                     (retrato vertical, proporção 4:5). O texto alternativo fica no atributo alt. -->
+                <figure class="media media--portrait hero__photo">
+                    <img src="assets/images/profile/foto-principal.webp"
+                         alt="Retrato profissional de Antônio Vitório Silva dos Santos"
+                         width="800" height="1000" fetchpriority="high" decoding="async">
+                    <span class="media__placeholder" aria-hidden="true">
+                        <svg class="media__icon"><use href="#i-person"/></svg>
+                        <span class="media__label">Fotografia principal</span>
+                        <span class="media__path">assets/images/profile/foto-principal.webp</span>
+                    </span>
+                </figure>
+
+                <div class="hero__axis" aria-label="Eixos de atuação">
+                    <span class="hero__axis-item">Tecnologia</span>
+                    <span class="hero__axis-line" aria-hidden="true"></span>
+                    <span class="hero__axis-item">Dados</span>
+                    <span class="hero__axis-line" aria-hidden="true"></span>
+                    <span class="hero__axis-item">Gestão</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <dl class="hero__now">
+                <div class="hero__now-item">
+                    <dt>Atualmente</dt>
+                    <dd>Estagiário no TRE-SE, área de Engenharia de Dados</dd>
+                </div>
+                <div class="hero__now-item">
+                    <dt>SofTeam</dt>
+                    <dd>Assessor de Projetos e membro do Conselho Administrativo</dd>
+                </div>
+                <div class="hero__now-item">
+                    <dt>Formação</dt>
+                    <dd>Engenharia de Computação, UFS, 10º período</dd>
+                </div>
+            </dl>
+        </div>
+    </section>
+
+    <!-- ==================================================================
+         SOBRE
+         ================================================================== -->
+    <section class="section" id="sobre" aria-labelledby="sobre-titulo">
+        <div class="container">
+            <header class="section-head">
+                <p class="eyebrow"><span class="eyebrow__index">01</span> Sobre mim</p>
+                <h2 class="section-title" id="sobre-titulo">Mais do que desenvolver sistemas, entender problemas.</h2>
+            </header>
+
+            <div class="about">
+                <div class="about__text reveal">
+                    <p class="about__lead">
+                        Comecei Engenharia de Computação na Universidade Federal de Sergipe em 2022. Desde então, venho
+                        trabalhando em duas frentes que, para mim, andam juntas: construir sistemas e compreender os
+                        processos que eles precisam atender.
+                    </p>
+                    <p>
+                        No Tribunal Regional Eleitoral de Sergipe, como estagiário na área de Engenharia de Dados, trabalho
+                        com SQL, Oracle APEX, Streamlit e Power BI. O dia a dia vai de relatórios e painéis a aplicações,
+                        automações e avaliações de segurança em bancos de dados: um trabalho em que dados bem organizados
+                        se tornam informação útil para quem decide.
+                    </p>
+                    <p>
+                        Na SofTeam, a Empresa Júnior de Computação da UFS, passei pelo marketing e pelo comercial, assumi a
+                        diretoria administrativo-financeira e a vice-presidência, voltei à execução técnica como assessor
+                        de projetos e hoje integro o Conselho Administrativo. Circular por áreas diferentes me ensinou a
+                        enxergar uma organização como um sistema, com fluxos, prioridades e, principalmente, pessoas.
+                    </p>
+                    <p>
+                        Antes disso, no Banco do Nordeste, tive meu primeiro contato com o ambiente profissional, no
+                        atendimento, nas rotinas administrativas e no suporte à montagem de computadores.
+                    </p>
+                </div>
+
+                <aside class="about__aside reveal">
+                    <!-- FOTO COMPLEMENTAR: assets/images/profile/foto-secundaria.webp (proporção 4:5) -->
+                    <figure class="media media--portrait about__photo">
+                        <img src="assets/images/profile/foto-secundaria.webp"
+                             alt="Antônio Vitório em ambiente de trabalho"
+                             width="800" height="1000" loading="lazy" decoding="async">
+                        <span class="media__placeholder" aria-hidden="true">
+                            <svg class="media__icon"><use href="#i-image"/></svg>
+                            <span class="media__label">Fotografia complementar</span>
+                            <span class="media__path">assets/images/profile/foto-secundaria.webp</span>
+                        </span>
+                    </figure>
+                </aside>
+            </div>
+
+            <ol class="pillars">
+                <li class="pillar reveal">
+                    <span class="pillar__index">A</span>
+                    <h3 class="pillar__title">Construir</h3>
+                    <p>Desenvolvimento de aplicações com C#, Python, Oracle APEX e Streamlit, com testes unitários e versionamento.</p>
+                </li>
+                <li class="pillar reveal">
+                    <span class="pillar__index">B</span>
+                    <h3 class="pillar__title">Analisar</h3>
+                    <p>Relatórios em SQL, bases e painéis para Power BI e avaliação de segurança em bancos de dados.</p>
+                </li>
+                <li class="pillar reveal">
+                    <span class="pillar__index">C</span>
+                    <h3 class="pillar__title">Organizar</h3>
+                    <p>Planejamento financeiro, automação de fluxos, gestão de equipe com Kanban e participação em conselhos.</p>
+                </li>
+            </ol>
+        </div>
+    </section>
+
+    <!-- ==================================================================
+         EXPERIÊNCIA PROFISSIONAL
+         ================================================================== -->
+    <section class="section section--tinted" id="experiencia" aria-labelledby="experiencia-titulo">
+        <div class="container">
+            <header class="section-head">
+                <p class="eyebrow"><span class="eyebrow__index">02</span> Experiência profissional</p>
+                <h2 class="section-title" id="experiencia-titulo">Experiência que conecta tecnologia e resultados.</h2>
+            </header>
+
+            <!-- TRE-SE — experiência em destaque -->
+            <article class="feature-exp reveal" aria-labelledby="exp-tre">
+                <div class="feature-exp__main">
+                    <div class="feature-exp__meta">
+                        <span class="badge badge--live">Em andamento</span>
+                        <time datetime="2025-02">Fev. 2025</time> — <span>atual</span>
+                    </div>
+                    <h3 class="feature-exp__org" id="exp-tre">Tribunal Regional Eleitoral de Sergipe <span class="feature-exp__abbr">TRE-SE</span></h3>
+                    <p class="feature-exp__role">Estagiário de Ensino Superior · Engenharia de Dados</p>
+
+                    <div class="feature-exp__axes">
+                        <div class="axis-block">
+                            <h4 class="axis-block__title">
+                                <svg class="icon" aria-hidden="true"><use href="#i-code"/></svg>
+                                Desenvolvimento
+                            </h4>
+                            <ul>
+                                <li>Desenvolvimento de software com Streamlit</li>
+                                <li>Desenvolvimento de aplicações com Oracle APEX</li>
+                            </ul>
+                        </div>
+                        <div class="axis-block">
+                            <h4 class="axis-block__title">
+                                <svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg>
+                                Dados e BI
+                            </h4>
+                            <ul>
+                                <li>Realização de relatórios em SQL</li>
+                                <li>Criação de painéis e bases para Power BI</li>
+                            </ul>
+                        </div>
+                        <div class="axis-block">
+                            <h4 class="axis-block__title">
+                                <svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>
+                                Automação e segurança
+                            </h4>
+                            <ul>
+                                <li>Automação com Task Till Down</li>
+                                <li>Análise e avaliação de segurança em bancos de dados</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- DESCRIÇÃO COMPLEMENTAR: substitua o parágrafo abaixo por um relato
+                         mais detalhado dos trabalhos, quando desejar. -->
+                    <p class="feature-exp__note">
+                        Capturas de sistemas e painéis institucionais são publicadas somente com autorização, sem dados
+                        internos ou sensíveis.
+                    </p>
+                </div>
+
+                <div class="feature-exp__media">
+                    <!-- IMAGENS DO TRE-SE: adicione apenas imagens autorizadas -->
+                    <figure class="media media--landscape">
+                        <img src="assets/images/profile/foto-profissional.webp"
+                             alt="Antônio Vitório no Tribunal Regional Eleitoral de Sergipe"
+                             width="1200" height="800" loading="lazy" decoding="async">
+                        <span class="media__placeholder" aria-hidden="true">
+                            <svg class="media__icon"><use href="#i-image"/></svg>
+                            <span class="media__label">Fotografia institucional autorizada</span>
+                            <span class="media__path">assets/images/profile/foto-profissional.webp</span>
+                        </span>
+                    </figure>
+                    <div class="feature-exp__media-row">
+                        <figure class="media media--square">
+                            <img src="assets/images/projects/tre-dashboard-01.webp"
+                                 alt="Painel em Power BI desenvolvido no TRE-SE, com dados anonimizados"
+                                 width="800" height="800" loading="lazy" decoding="async">
+                            <span class="media__placeholder" aria-hidden="true">
+                                <svg class="media__icon"><use href="#i-chart"/></svg>
+                                <span class="media__label">Painel / dashboard</span>
+                                <span class="media__path">projects/tre-dashboard-01.webp</span>
+                            </span>
+                        </figure>
+                        <figure class="media media--square">
+                            <img src="assets/images/projects/tre-sistema-01.webp"
+                                 alt="Tela de aplicação desenvolvida no TRE-SE, com dados anonimizados"
+                                 width="800" height="800" loading="lazy" decoding="async">
+                            <span class="media__placeholder" aria-hidden="true">
+                                <svg class="media__icon"><use href="#i-web"/></svg>
+                                <span class="media__label">Captura de sistema</span>
+                                <span class="media__path">projects/tre-sistema-01.webp</span>
+                            </span>
+                        </figure>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Banco do Nordeste — base da formação profissional -->
+            <div class="exp-secondary">
+                <div class="exp-secondary__intro reveal">
+                    <h3 class="exp-secondary__org">Banco do Nordeste do Brasil</h3>
+                    <p>
+                        Minha primeira experiência profissional. Foi onde desenvolvi competências de atendimento,
+                        organização administrativa e responsabilidade com o público, que hoje sustentam o modo como
+                        trabalho em equipe e me comunico.
+                    </p>
+                </div>
+                <ol class="exp-list">
+                    <li class="exp-item reveal">
+                        <p class="exp-item__period"><time datetime="2022-03">Mar. 2022</time> — <time datetime="2022-05">Mai. 2022</time></p>
+                        <h4 class="exp-item__role">Auxiliar Administrativo</h4>
+                        <ul class="exp-item__tasks">
+                            <li>Atendimento telefônico e presencial</li>
+                            <li>Suporte em montagem de computadores</li>
+                            <li>Realização de cobranças bancárias</li>
+                        </ul>
+                    </li>
+                    <li class="exp-item reveal">
+                        <p class="exp-item__period"><time datetime="2019-12">Dez. 2019</time> — <time datetime="2021-12">Dez. 2021</time></p>
+                        <h4 class="exp-item__role">Bolsista de Ensino Médio</h4>
+                        <ul class="exp-item__tasks">
+                            <li>Auxílio em atividades administrativas</li>
+                            <li>Suporte em montagem de computadores</li>
+                            <li>Cadastro e recebimento de clientes</li>
+                        </ul>
+                    </li>
+                </ol>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================================================================
+         TRAJETÓRIA NA SOFTEAM
+         ================================================================== -->
+    <section class="section section--dark" id="softeam" aria-labelledby="softeam-titulo">
+        <div class="container">
+            <header class="section-head section-head--split">
+                <div>
+                    <p class="eyebrow eyebrow--inverse"><span class="eyebrow__index">03</span> Trajetória na SofTeam</p>
+                    <h2 class="section-title" id="softeam-titulo">Gestão, liderança e construção coletiva.</h2>
+                </div>
+                <p class="section-intro">
+                    Na SofTeam, Empresa Júnior de Computação da UFS, percorri comunicação, finanças, direção, execução
+                    técnica e governança. Cada etapa ampliou o escopo de responsabilidade e mostrou, na prática, como
+                    tecnologia e gestão dependem uma da outra.
+                </p>
+            </header>
+
+            <ol class="timeline">
+                <li class="timeline__item reveal">
+                    <div class="timeline__marker" aria-hidden="true"></div>
+                    <div class="timeline__card">
+                        <p class="timeline__chapter">Comunicação</p>
+                        <p class="timeline__period"><time datetime="2023-12">Dez. 2023</time> — <time datetime="2024-12">Dez. 2024</time></p>
+                        <h3 class="timeline__role">Assessor de Marketing/Comercial</h3>
+                        <ul class="timeline__tasks">
+                            <li>Planejamento de postagens em redes sociais</li>
+                            <li>Criação de artes</li>
+                            <li>Comunicação com clientes via WhatsApp</li>
+                            <li>Cobertura de eventos</li>
+                        </ul>
+                    </div>
+                </li>
+
+                <li class="timeline__item timeline__item--major reveal">
+                    <div class="timeline__marker" aria-hidden="true"></div>
+                    <div class="timeline__card">
+                        <p class="timeline__chapter">Direção executiva</p>
+                        <p class="timeline__period"><time datetime="2025-02">Fev. 2025</time> — <time datetime="2026-02">Fev. 2026</time></p>
+                        <h3 class="timeline__role">Diretor Administrativo-Financeiro <span class="timeline__amp">e</span> Vice-Presidente</h3>
+                        <ul class="timeline__tasks">
+                            <li>Planejamento financeiro e orçamentário</li>
+                            <li>Controle de fluxo de caixa</li>
+                            <li>Automação de fluxos</li>
+                            <li>Gestão de equipe financeira com Kanban</li>
+                        </ul>
+                    </div>
+                </li>
+
+                <li class="timeline__item reveal">
+                    <div class="timeline__marker" aria-hidden="true"></div>
+                    <div class="timeline__card">
+                        <p class="timeline__chapter">Representação</p>
+                        <p class="timeline__period"><time datetime="2025-11">Nov. 2025</time> — <time datetime="2025-12">Dez. 2025</time></p>
+                        <h3 class="timeline__role">Conselho SerJunior</h3>
+                        <ul class="timeline__tasks">
+                            <li>Avaliação de processo eleitoral</li>
+                            <li>Deliberação de planejamento financeiro</li>
+                        </ul>
+                    </div>
+                </li>
+
+                <li class="timeline__item reveal">
+                    <div class="timeline__marker" aria-hidden="true"></div>
+                    <div class="timeline__card">
+                        <p class="timeline__chapter">Execução técnica</p>
+                        <p class="timeline__period"><time datetime="2026-02">Fev. 2026</time> — atual</p>
+                        <h3 class="timeline__role">Assessor de Projetos</h3>
+                        <ul class="timeline__tasks">
+                            <li>Desenvolvimento de aplicações web utilizando C#</li>
+                            <li>Criação de testes unitários com NUnit 3</li>
+                        </ul>
+                    </div>
+                </li>
+
+                <li class="timeline__item timeline__item--major reveal">
+                    <div class="timeline__marker" aria-hidden="true"></div>
+                    <div class="timeline__card">
+                        <p class="timeline__chapter">Governança</p>
+                        <p class="timeline__period"><time datetime="2026-09">Set. 2026</time> — atual</p>
+                        <h3 class="timeline__role">Membro do Conselho Administrativo</h3>
+                        <ul class="timeline__tasks">
+                            <li>Deliberação e fiscalização da diretoria executiva</li>
+                            <li>Aprovação do planejamento estratégico</li>
+                        </ul>
+                    </div>
+                </li>
+            </ol>
+
+            <!-- GALERIA DA SOFTEAM: imagens em assets/images/softeam/ -->
+            <div class="softeam-gallery">
+                <h3 class="softeam-gallery__title">Registros da SofTeam</h3>
+                <div class="gallery gallery--compact" data-gallery="softeam">
+                    <figure class="gallery__item gallery__item--wide">
+                        <button class="media gallery__trigger" type="button" disabled>
+                            <img src="assets/images/softeam/evento-01.webp" alt="Evento da SofTeam" width="1200" height="800" loading="lazy" decoding="async">
+                            <span class="media__placeholder" aria-hidden="true">
+                                <svg class="media__icon"><use href="#i-image"/></svg>
+                                <span class="media__label">Evento</span>
+                                <span class="media__path">softeam/evento-01.webp</span>
+                            </span>
+                        </button>
+                        <figcaption class="gallery__caption">Evento da SofTeam</figcaption>
+                    </figure>
+                    <figure class="gallery__item">
+                        <button class="media gallery__trigger" type="button" disabled>
+                            <img src="assets/images/softeam/equipe-01.webp" alt="Equipe da SofTeam reunida" width="800" height="800" loading="lazy" decoding="async">
+                            <span class="media__placeholder" aria-hidden="true">
+                                <svg class="media__icon"><use href="#i-image"/></svg>
+                                <span class="media__label">Equipe</span>
+                                <span class="media__path">softeam/equipe-01.webp</span>
+                            </span>
+                        </button>
+                        <figcaption class="gallery__caption">Equipe da SofTeam</figcaption>
+                    </figure>
+                    <figure class="gallery__item">
+                        <button class="media gallery__trigger" type="button" disabled>
+                            <img src="assets/images/softeam/atividade-01.webp" alt="Atividade da SofTeam" width="800" height="800" loading="lazy" decoding="async">
+                            <span class="media__placeholder" aria-hidden="true">
+                                <svg class="media__icon"><use href="#i-image"/></svg>
+                                <span class="media__label">Atividade</span>
+                                <span class="media__path">softeam/atividade-01.webp</span>
+                            </span>
+                        </button>
+                        <figcaption class="gallery__caption">Atividade da SofTeam</figcaption>
+                    </figure>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================================================================
+         PROJETOS E SOLUÇÕES
+         Para adicionar um projeto, copie um <article class="project-card"> e
+         ajuste: data-category, data-demo, data-repo, imagem, textos e o <template>.
+         Modelo completo em docs/modelos-de-componentes.md
+         ================================================================== -->
+    <section class="section" id="projetos" aria-labelledby="projetos-titulo">
+        <div class="container">
+            <header class="section-head section-head--split">
+                <div>
+                    <p class="eyebrow"><span class="eyebrow__index">04</span> Portfólio</p>
+                    <h2 class="section-title" id="projetos-titulo">Projetos e soluções.</h2>
+                </div>
+                <p class="section-intro">
+                    Frentes de trabalho realizadas no TRE-SE e na SofTeam. Projetos com repositório público, demonstração e
+                    capturas autorizadas serão adicionados aos cards à medida que forem documentados.
+                </p>
+            </header>
+
+            <div class="filters" role="group" aria-label="Filtrar projetos por categoria" data-filters>
+                <button class="filter" type="button" data-filter="todos" aria-pressed="true">Todos</button>
+                <button class="filter" type="button" data-filter="web" aria-pressed="false">Desenvolvimento Web</button>
+                <button class="filter" type="button" data-filter="banco" aria-pressed="false">Banco de Dados</button>
+                <button class="filter" type="button" data-filter="dados" aria-pressed="false">Engenharia de Dados</button>
+                <button class="filter" type="button" data-filter="automacao" aria-pressed="false">Automação</button>
+                <button class="filter" type="button" data-filter="bi" aria-pressed="false">Business Intelligence</button>
+                <button class="filter" type="button" data-filter="seguranca" aria-pressed="false">Segurança</button>
+                <button class="filter" type="button" data-filter="gestao" aria-pressed="false">Gestão e Processos</button>
+            </div>
+            <p class="visually-hidden" aria-live="polite" data-filter-status></p>
+
+            <div class="projects" data-projects>
+
+                <!-- PROJETO 1 -->
+                <article class="project-card reveal" data-category="web banco" data-demo="" data-repo="">
+                    <figure class="media media--landscape project-card__media">
+                        <img src="assets/images/projects/projeto-01.webp" alt="Captura de aplicação desenvolvida em Oracle APEX" width="1200" height="800" loading="lazy" decoding="async">
+                        <span class="media__placeholder" aria-hidden="true">
+                            <svg class="media__icon"><use href="#i-web"/></svg>
+                            <span class="media__label">Imagem do projeto</span>
+                            <span class="media__path">projects/projeto-01.webp</span>
+                        </span>
+                    </figure>
+                    <div class="project-card__body">
+                        <p class="project-card__context">TRE-SE · Engenharia de Dados</p>
+                        <h3 class="project-card__title">Aplicações em Oracle APEX</h3>
+                        <p class="project-card__desc">Desenvolvimento de aplicações na plataforma low-code da Oracle, integradas a bancos de dados institucionais.</p>
+                        <ul class="tags" aria-label="Tecnologias">
+                            <li>Oracle APEX</li><li>SQL</li><li>PL/SQL</li>
+                        </ul>
+                        <div class="project-card__actions" data-project-actions>
+                            <button class="text-button" type="button" data-project-open>
+                                Ver detalhes <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+                            </button>
+                        </div>
+                    </div>
+                    <template data-project-details>
+                        <dl class="project-detail">
+                            <div><dt>Contexto</dt><dd>Estágio de Ensino Superior no TRE-SE, área de Engenharia de Dados (fev. 2025 — atual).</dd></div>
+                            <div><dt>Problema abordado</dt><dd class="is-pending">Descrição em preparação.</dd></div>
+                            <div><dt>Solução implementada</dt><dd class="is-pending">Descrição em preparação.</dd></div>
+                            <div><dt>Observação</dt><dd>Trabalho institucional: capturas e detalhes são publicados apenas mediante autorização.</dd></div>
+                        </dl>
+                    </template>
+                </article>
+
+                <!-- PROJETO 2 -->
+                <article class="project-card reveal" data-category="dados web" data-demo="" data-repo="">
+                    <figure class="media media--landscape project-card__media">
+                        <img src="assets/images/projects/projeto-02.webp" alt="Captura de software desenvolvido com Streamlit" width="1200" height="800" loading="lazy" decoding="async">
+                        <span class="media__placeholder" aria-hidden="true">
+                            <svg class="media__icon"><use href="#i-flow"/></svg>
+                            <span class="media__label">Imagem do projeto</span>
+                            <span class="media__path">projects/projeto-02.webp</span>
+                        </span>
+                    </figure>
+                    <div class="project-card__body">
+                        <p class="project-card__context">TRE-SE · Engenharia de Dados</p>
+                        <h3 class="project-card__title">Software com Streamlit</h3>
+                        <p class="project-card__desc">Desenvolvimento de software em Python com Streamlit, framework voltado a aplicações de dados.</p>
+                        <ul class="tags" aria-label="Tecnologias">
+                            <li>Python</li><li>Streamlit</li>
+                        </ul>
+                        <div class="project-card__actions" data-project-actions>
+                            <button class="text-button" type="button" data-project-open>
+                                Ver detalhes <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+                            </button>
+                        </div>
+                    </div>
+                    <template data-project-details>
+                        <dl class="project-detail">
+                            <div><dt>Contexto</dt><dd>Estágio de Ensino Superior no TRE-SE, área de Engenharia de Dados (fev. 2025 — atual).</dd></div>
+                            <div><dt>Problema abordado</dt><dd class="is-pending">Descrição em preparação.</dd></div>
+                            <div><dt>Solução implementada</dt><dd class="is-pending">Descrição em preparação.</dd></div>
+                            <div><dt>Observação</dt><dd>Trabalho institucional: capturas e detalhes são publicados apenas mediante autorização.</dd></div>
+                        </dl>
+                    </template>
+                </article>
+
+                <!-- PROJETO 3 -->
+                <article class="project-card reveal" data-category="bi banco dados" data-demo="" data-repo="">
+                    <figure class="media media--landscape project-card__media">
+                        <img src="assets/images/projects/projeto-03.webp" alt="Painel de Power BI com dados anonimizados" width="1200" height="800" loading="lazy" decoding="async">
+                        <span class="media__placeholder" aria-hidden="true">
+                            <svg class="media__icon"><use href="#i-chart"/></svg>
+                            <span class="media__label">Imagem do projeto</span>
+                            <span class="media__path">projects/projeto-03.webp</span>
+                        </span>
+                    </figure>
+                    <div class="project-card__body">
+                        <p class="project-card__context">TRE-SE · Engenharia de Dados</p>
+                        <h3 class="project-card__title">Relatórios SQL e painéis Power BI</h3>
+                        <p class="project-card__desc">Realização de relatórios em SQL e criação de painéis e bases de dados para Power BI.</p>
+                        <ul class="tags" aria-label="Tecnologias">
+                            <li>SQL</li><li>Power BI</li>
+                        </ul>
+                        <div class="project-card__actions" data-project-actions>
+                            <button class="text-button" type="button" data-project-open>
+                                Ver detalhes <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+                            </button>
+                        </div>
+                    </div>
+                    <template data-project-details>
+                        <dl class="project-detail">
+                            <div><dt>Contexto</dt><dd>Estágio de Ensino Superior no TRE-SE, área de Engenharia de Dados (fev. 2025 — atual).</dd></div>
+                            <div><dt>Problema abordado</dt><dd class="is-pending">Descrição em preparação.</dd></div>
+                            <div><dt>Solução implementada</dt><dd class="is-pending">Descrição em preparação.</dd></div>
+                            <div><dt>Observação</dt><dd>Painéis institucionais só devem ser publicados com autorização e dados anonimizados.</dd></div>
+                        </dl>
+                    </template>
+                </article>
+
+                <!-- PROJETO 4 -->
+                <article class="project-card reveal" data-category="seguranca banco" data-demo="" data-repo="">
+                    <figure class="media media--landscape project-card__media">
+                        <img src="assets/images/projects/projeto-04.webp" alt="Diagrama de avaliação de segurança em bancos de dados" width="1200" height="800" loading="lazy" decoding="async">
+                        <span class="media__placeholder" aria-hidden="true">
+                            <svg class="media__icon"><use href="#i-shield"/></svg>
+                            <span class="media__label">Imagem ou diagrama</span>
+                            <span class="media__path">projects/projeto-04.webp</span>
+                        </span>
+                    </figure>
+                    <div class="project-card__body">
+                        <p class="project-card__context">TRE-SE · Engenharia de Dados</p>
+                        <h3 class="project-card__title">Avaliação de segurança em bancos de dados</h3>
+                        <p class="project-card__desc">Análise e avaliação de segurança em bancos de dados.</p>
+                        <ul class="tags" aria-label="Tecnologias">
+                            <li>SQL</li><li>Segurança de dados</li>
+                        </ul>
+                        <div class="project-card__actions" data-project-actions>
+                            <button class="text-button" type="button" data-project-open>
+                                Ver detalhes <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+                            </button>
+                        </div>
+                    </div>
+                    <template data-project-details>
+                        <dl class="project-detail">
+                            <div><dt>Contexto</dt><dd>Estágio de Ensino Superior no TRE-SE, área de Engenharia de Dados (fev. 2025 — atual).</dd></div>
+                            <div><dt>Problema abordado</dt><dd class="is-pending">Descrição em preparação.</dd></div>
+                            <div><dt>Solução implementada</dt><dd class="is-pending">Descrição em preparação.</dd></div>
+                            <div><dt>Observação</dt><dd>Por tratar de segurança, apenas descrições gerais e não sensíveis devem ser publicadas.</dd></div>
+                        </dl>
+                    </template>
+                </article>
+
+                <!-- PROJETO 5 -->
+                <article class="project-card reveal" data-category="automacao" data-demo="" data-repo="">
+                    <figure class="media media--landscape project-card__media">
+                        <img src="assets/images/projects/projeto-05.webp" alt="Fluxo de automação de processos" width="1200" height="800" loading="lazy" decoding="async">
+                        <span class="media__placeholder" aria-hidden="true">
+                            <svg class="media__icon"><use href="#i-loop"/></svg>
+                            <span class="media__label">Imagem ou diagrama</span>
+                            <span class="media__path">projects/projeto-05.webp</span>
+                        </span>
+                    </figure>
+                    <div class="project-card__body">
+                        <p class="project-card__context">TRE-SE · Engenharia de Dados</p>
+                        <h3 class="project-card__title">Automação de tarefas</h3>
+                        <p class="project-card__desc">Automação de atividades com a ferramenta Task Till Down.</p>
+                        <ul class="tags" aria-label="Tecnologias">
+                            <li>Task Till Down</li>
+                        </ul>
+                        <div class="project-card__actions" data-project-actions>
+                            <button class="text-button" type="button" data-project-open>
+                                Ver detalhes <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+                            </button>
+                        </div>
+                    </div>
+                    <template data-project-details>
+                        <dl class="project-detail">
+                            <div><dt>Contexto</dt><dd>Estágio de Ensino Superior no TRE-SE, área de Engenharia de Dados (fev. 2025 — atual).</dd></div>
+                            <div><dt>Problema abordado</dt><dd class="is-pending">Descrição em preparação.</dd></div>
+                            <div><dt>Solução implementada</dt><dd class="is-pending">Descrição em preparação.</dd></div>
+                        </dl>
+                    </template>
+                </article>
+
+                <!-- PROJETO 6 -->
+                <article class="project-card reveal" data-category="web" data-demo="" data-repo="">
+                    <figure class="media media--landscape project-card__media">
+                        <img src="assets/images/projects/projeto-06.webp" alt="Captura de aplicação web desenvolvida em C#" width="1200" height="800" loading="lazy" decoding="async">
+                        <span class="media__placeholder" aria-hidden="true">
+                            <svg class="media__icon"><use href="#i-code"/></svg>
+                            <span class="media__label">Imagem do projeto</span>
+                            <span class="media__path">projects/projeto-06.webp</span>
+                        </span>
+                    </figure>
+                    <div class="project-card__body">
+                        <p class="project-card__context">SofTeam · Assessoria de Projetos</p>
+                        <h3 class="project-card__title">Aplicações web em C# com testes unitários</h3>
+                        <p class="project-card__desc">Desenvolvimento de aplicações web utilizando C# e criação de testes unitários com NUnit 3.</p>
+                        <ul class="tags" aria-label="Tecnologias">
+                            <li>C#</li><li>NUnit 3</li><li>Git</li>
+                        </ul>
+                        <div class="project-card__actions" data-project-actions>
+                            <button class="text-button" type="button" data-project-open>
+                                Ver detalhes <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+                            </button>
+                        </div>
+                    </div>
+                    <template data-project-details>
+                        <dl class="project-detail">
+                            <div><dt>Contexto</dt><dd>Assessor de Projetos na SofTeam, Empresa Júnior de Computação da UFS (fev. 2026 — atual).</dd></div>
+                            <div><dt>Problema abordado</dt><dd class="is-pending">Descrição em preparação.</dd></div>
+                            <div><dt>Solução implementada</dt><dd class="is-pending">Descrição em preparação.</dd></div>
+                        </dl>
+                    </template>
+                </article>
+
+                <!-- PROJETO 7 -->
+                <article class="project-card reveal" data-category="gestao automacao" data-demo="" data-repo="">
+                    <figure class="media media--landscape project-card__media">
+                        <img src="assets/images/projects/projeto-07.webp" alt="Quadro Kanban da equipe financeira" width="1200" height="800" loading="lazy" decoding="async">
+                        <span class="media__placeholder" aria-hidden="true">
+                            <svg class="media__icon"><use href="#i-kanban"/></svg>
+                            <span class="media__label">Imagem ou diagrama</span>
+                            <span class="media__path">projects/projeto-07.webp</span>
+                        </span>
+                    </figure>
+                    <div class="project-card__body">
+                        <p class="project-card__context">SofTeam · Diretoria Administrativo-Financeira</p>
+                        <h3 class="project-card__title">Gestão financeira e automação de fluxos</h3>
+                        <p class="project-card__desc">Planejamento financeiro e orçamentário, controle de fluxo de caixa, automação de fluxos e gestão da equipe com Kanban.</p>
+                        <ul class="tags" aria-label="Métodos">
+                            <li>Kanban</li><li>Automação de fluxos</li><li>Planejamento orçamentário</li>
+                        </ul>
+                        <div class="project-card__actions" data-project-actions>
+                            <button class="text-button" type="button" data-project-open>
+                                Ver detalhes <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+                            </button>
+                        </div>
+                    </div>
+                    <template data-project-details>
+                        <dl class="project-detail">
+                            <div><dt>Contexto</dt><dd>Diretor Administrativo-Financeiro e Vice-Presidente da SofTeam (fev. 2025 — fev. 2026).</dd></div>
+                            <div><dt>Problema abordado</dt><dd class="is-pending">Descrição em preparação.</dd></div>
+                            <div><dt>Solução implementada</dt><dd class="is-pending">Descrição em preparação.</dd></div>
+                        </dl>
+                    </template>
+                </article>
+
+                <!-- ESPAÇO RESERVADO PARA NOVOS PROJETOS (remova quando houver projetos públicos) -->
+                <article class="project-card project-card--slot reveal" data-category="todos">
+                    <div class="project-card__slot">
+                        <svg class="icon icon--lg" aria-hidden="true"><use href="#i-layers"/></svg>
+                        <h3 class="project-card__title">Espaço para novos projetos</h3>
+                        <p>Repositórios públicos, demonstrações e estudos de caso serão publicados aqui.</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================================================================
+         TECNOLOGIAS
+         ================================================================== -->
+    <section class="section section--tinted" id="tecnologias" aria-labelledby="tecnologias-titulo">
+        <div class="container">
+            <header class="section-head section-head--split">
+                <div>
+                    <p class="eyebrow"><span class="eyebrow__index">05</span> Tecnologias</p>
+                    <h2 class="section-title" id="tecnologias-titulo">Ferramentas que transformam ideias em soluções.</h2>
+                </div>
+                <p class="section-intro">
+                    Linguagens, plataformas e ferramentas presentes na minha formação e nas experiências descritas acima,
+                    organizadas por área de uso.
+                </p>
+            </header>
+
+            <div class="stack">
+                <section class="stack-group reveal" aria-labelledby="st-linguagens">
+                    <h3 class="stack-group__title" id="st-linguagens">
+                        <svg class="icon" aria-hidden="true"><use href="#i-code"/></svg> Linguagens de programação
+                    </h3>
+                    <ul class="stack-list">
+                        <li><strong>Python</strong><span>Base para Streamlit, análise de dados e automação.</span></li>
+                        <li><strong>C</strong><span>Programação estruturada e de baixo nível.</span></li>
+                        <li><strong>C#</strong><span>Aplicações web na SofTeam, com testes em NUnit 3.</span></li>
+                        <li><strong>Assembly x86_64</strong><span>Linguagem de montagem da arquitetura x86-64.</span></li>
+                    </ul>
+                </section>
+
+                <section class="stack-group reveal" aria-labelledby="st-banco">
+                    <h3 class="stack-group__title" id="st-banco">
+                        <svg class="icon" aria-hidden="true"><use href="#i-database"/></svg> Banco de dados e desenvolvimento
+                    </h3>
+                    <ul class="stack-list">
+                        <li><strong>SQL</strong><span>Relatórios e consultas no TRE-SE.</span></li>
+                        <li><strong>PL/SQL</strong><span>Extensão procedural do SQL para bancos Oracle.</span></li>
+                        <li><strong>Oracle APEX</strong><span>Desenvolvimento de aplicações no TRE-SE.</span></li>
+                    </ul>
+                </section>
+
+                <section class="stack-group reveal" aria-labelledby="st-web">
+                    <h3 class="stack-group__title" id="st-web">
+                        <svg class="icon" aria-hidden="true"><use href="#i-web"/></svg> Desenvolvimento web
+                    </h3>
+                    <ul class="stack-list">
+                        <li><strong>.NET</strong><span>Plataforma para aplicações em C#.</span></li>
+                        <li><strong>Entity Framework</strong><span>Mapeamento objeto-relacional para .NET.</span></li>
+                        <li><strong>FastEndpoints</strong><span>Construção de APIs em .NET.</span></li>
+                    </ul>
+                </section>
+
+                <section class="stack-group reveal" aria-labelledby="st-dados">
+                    <h3 class="stack-group__title" id="st-dados">
+                        <svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg> Dados e Business Intelligence
+                    </h3>
+                    <ul class="stack-list">
+                        <li><strong>Power BI</strong><span>Painéis e bases no TRE-SE; curso pela ENAP.</span></li>
+                        <li><strong>Streamlit</strong><span>Desenvolvimento de software no TRE-SE.</span></li>
+                        <li><strong>NumPy</strong><span>Computação numérica em Python.</span></li>
+                        <li><strong>Pandas</strong><span>Manipulação e análise de dados tabulares.</span></li>
+                        <li><strong>Matplotlib</strong><span>Visualização de dados em Python.</span></li>
+                    </ul>
+                </section>
+
+                <section class="stack-group reveal" aria-labelledby="st-automacao">
+                    <h3 class="stack-group__title" id="st-automacao">
+                        <svg class="icon" aria-hidden="true"><use href="#i-loop"/></svg> Automação
+                    </h3>
+                    <ul class="stack-list">
+                        <li><strong>PyAutoGUI</strong><span>Automação de interface gráfica em Python.</span></li>
+                        <li><strong>Selenium</strong><span>Automação de navegadores web.</span></li>
+                        <li><strong>Task Till Down</strong><span>Automação de tarefas no TRE-SE.</span></li>
+                    </ul>
+                </section>
+
+                <section class="stack-group reveal" aria-labelledby="st-qualidade">
+                    <h3 class="stack-group__title" id="st-qualidade">
+                        <svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Qualidade e versionamento
+                    </h3>
+                    <ul class="stack-list">
+                        <li><strong>NUnit 3</strong><span>Testes unitários em C# na SofTeam.</span></li>
+                        <li><strong>Git</strong><span>Controle de versão.</span></li>
+                        <li><strong>GitHub</strong><span>Hospedagem e colaboração em repositórios.</span></li>
+                        <li><strong>Git Flow</strong><span>Modelo de ramificação para organizar entregas.</span></li>
+                    </ul>
+                </section>
+
+                <section class="stack-group reveal" aria-labelledby="st-infra">
+                    <h3 class="stack-group__title" id="st-infra">
+                        <svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg> Infraestrutura e ferramentas
+                    </h3>
+                    <ul class="stack-list">
+                        <li><strong>Docker</strong><span>Conteinerização de aplicações.</span></li>
+                    </ul>
+                </section>
+            </div>
+
+            <!-- COMPETÊNCIAS PROFISSIONAIS -->
+            <section class="skills" aria-labelledby="competencias-titulo">
+                <header class="skills__head">
+                    <h2 class="section-title section-title--sm" id="competencias-titulo">Competências além do código.</h2>
+                    <p>Competências desenvolvidas, sobretudo, ao assumir responsabilidades diferentes na SofTeam e ao conciliar graduação, estágio e empresa júnior.</p>
+                </header>
+                <ul class="skills__grid">
+                    <li class="skill reveal"><h3>Liderança e mentoria</h3><p>Gestão da equipe financeira da SofTeam com Kanban.</p></li>
+                    <li class="skill reveal"><h3>Visão estratégica</h3><p>Aprovação do planejamento estratégico no Conselho Administrativo.</p></li>
+                    <li class="skill reveal"><h3>Tomada de decisões</h3><p>Deliberações nos conselhos da SofTeam e da SerJunior.</p></li>
+                    <li class="skill reveal"><h3>Gestão de processos</h3><p>Controle de fluxo de caixa e automação de fluxos.</p></li>
+                    <li class="skill reveal"><h3>Pensamento crítico</h3><p>Análise e avaliação de segurança em bancos de dados.</p></li>
+                    <li class="skill reveal"><h3>Boa comunicação</h3><p>Atendimento ao público, contato com clientes e cobertura de eventos.</p></li>
+                    <li class="skill reveal"><h3>Trabalho em equipe</h3><p>Atuação em diretoria, assessorias e conselhos de forma colaborativa.</p></li>
+                    <li class="skill reveal"><h3>Autogestão</h3><p>Graduação, estágio e empresa júnior conduzidos em paralelo.</p></li>
+                    <li class="skill reveal"><h3>Inteligência emocional</h3><p>Base para lidar com pessoas, prazos e decisões coletivas.</p></li>
+                </ul>
+            </section>
+        </div>
+    </section>
+
+    <!-- ==================================================================
+         FORMAÇÃO E QUALIFICAÇÕES
+         ================================================================== -->
+    <section class="section" id="formacao" aria-labelledby="formacao-titulo">
+        <div class="container">
+            <header class="section-head">
+                <p class="eyebrow"><span class="eyebrow__index">06</span> Formação</p>
+                <h2 class="section-title" id="formacao-titulo">Formação e desenvolvimento.</h2>
+            </header>
+
+            <div class="education">
+                <article class="edu-card edu-card--main reveal">
+                    <p class="edu-card__period"><time datetime="2022-07">Jul. 2022</time> — em andamento</p>
+                    <h3 class="edu-card__title">Engenharia de Computação</h3>
+                    <p class="edu-card__inst">Universidade Federal de Sergipe — UFS</p>
+                    <p class="edu-card__status"><span class="badge badge--live">10º período</span></p>
+                    <figure class="media media--landscape edu-card__media">
+                        <img src="assets/images/academic/universidade-01.webp" alt="Antônio Vitório na Universidade Federal de Sergipe" width="1200" height="800" loading="lazy" decoding="async">
+                        <span class="media__placeholder" aria-hidden="true">
+                            <svg class="media__icon"><use href="#i-image"/></svg>
+                            <span class="media__label">Registro acadêmico</span>
+                            <span class="media__path">academic/universidade-01.webp</span>
+                        </span>
+                    </figure>
+                </article>
+
+                <article class="edu-card reveal">
+                    <p class="edu-card__period"><time datetime="2019-01">Jan. 2019</time> — <time datetime="2021-12">Dez. 2021</time></p>
+                    <h3 class="edu-card__title">Ensino Médio</h3>
+                    <p class="edu-card__inst">Colégio Estadual Severiano Cardoso</p>
+                </article>
+
+                <!-- CURSOS E QUALIFICAÇÕES: copie um <li class="cert"> para adicionar novos cursos -->
+                <article class="edu-card edu-card--list reveal">
+                    <h3 class="edu-card__label">Cursos e qualificações</h3>
+                    <ul class="certs">
+                        <li class="cert">
+                            <p class="cert__title">Aplicação do Power BI para Aprimoramento da Gestão</p>
+                            <p class="cert__meta">ENAP · <time datetime="2022-09">Set. 2022</time></p>
+                        </li>
+                    </ul>
+                    <h3 class="edu-card__label">Idiomas</h3>
+                    <ul class="certs">
+                        <li class="cert">
+                            <p class="cert__title">Inglês</p>
+                            <p class="cert__meta">Básico</p>
+                        </li>
+                    </ul>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================================================================
+         GALERIA
+         Classes de proporção: gallery__item--wide (horizontal),
+         gallery__item--tall (vertical) ou sem modificador (quadrada).
+         ================================================================== -->
+    <section class="section section--tinted" id="galeria" aria-labelledby="galeria-titulo">
+        <div class="container">
+            <header class="section-head section-head--split">
+                <div>
+                    <p class="eyebrow"><span class="eyebrow__index">07</span> Galeria</p>
+                    <h2 class="section-title" id="galeria-titulo">Momentos da minha trajetória.</h2>
+                </div>
+                <p class="section-intro">Eventos, atividades acadêmicas, apresentações e experiências profissionais. Toque em uma imagem para ampliá-la.</p>
+            </header>
+
+            <div class="gallery" data-gallery="principal">
+                <figure class="gallery__item gallery__item--wide gallery__item--tall">
+                        <button class="media gallery__trigger" type="button" disabled>
+                        <img src="assets/images/gallery/imagem-01.webp" alt="Registro de apresentação" width="1200" height="1200" loading="lazy" decoding="async">
+                        <span class="media__placeholder" aria-hidden="true">
+                            <svg class="media__icon"><use href="#i-image"/></svg>
+                            <span class="media__label">Apresentação</span>
+                            <span class="media__path">gallery/imagem-01.webp</span>
+                        </span>
+                        </button>
+                        <figcaption class="gallery__caption">Apresentação</figcaption>
+                    </figure>
+                <figure class="gallery__item gallery__item--tall">
+                        <button class="media gallery__trigger" type="button" disabled>
+                        <img src="assets/images/gallery/imagem-02.webp" alt="Registro de evento" width="800" height="1200" loading="lazy" decoding="async">
+                        <span class="media__placeholder" aria-hidden="true">
+                            <svg class="media__icon"><use href="#i-image"/></svg>
+                            <span class="media__label">Evento</span>
+                            <span class="media__path">gallery/imagem-02.webp</span>
+                        </span>
+                        </button>
+                        <figcaption class="gallery__caption">Evento</figcaption>
+                    </figure>
+                <figure class="gallery__item">
+                        <button class="media gallery__trigger" type="button" disabled>
+                        <img src="assets/images/gallery/imagem-03.webp" alt="Registro de atividade profissional" width="800" height="800" loading="lazy" decoding="async">
+                        <span class="media__placeholder" aria-hidden="true">
+                            <svg class="media__icon"><use href="#i-image"/></svg>
+                            <span class="media__label">Experiência profissional</span>
+                            <span class="media__path">gallery/imagem-03.webp</span>
+                        </span>
+                        </button>
+                        <figcaption class="gallery__caption">Experiência profissional</figcaption>
+                    </figure>
+                <figure class="gallery__item">
+                        <button class="media gallery__trigger" type="button" disabled>
+                        <img src="assets/images/academic/evento-academico-01.webp" alt="Registro de evento acadêmico" width="800" height="800" loading="lazy" decoding="async">
+                        <span class="media__placeholder" aria-hidden="true">
+                            <svg class="media__icon"><use href="#i-image"/></svg>
+                            <span class="media__label">Evento acadêmico</span>
+                            <span class="media__path">academic/evento-academico-01.webp</span>
+                        </span>
+                        </button>
+                        <figcaption class="gallery__caption">Evento acadêmico</figcaption>
+                    </figure>
+                <figure class="gallery__item gallery__item--wide">
+                        <button class="media gallery__trigger" type="button" disabled>
+                        <img src="assets/images/gallery/imagem-04.webp" alt="Registro de projeto" width="1200" height="800" loading="lazy" decoding="async">
+                        <span class="media__placeholder" aria-hidden="true">
+                            <svg class="media__icon"><use href="#i-image"/></svg>
+                            <span class="media__label">Projeto</span>
+                            <span class="media__path">gallery/imagem-04.webp</span>
+                        </span>
+                        </button>
+                        <figcaption class="gallery__caption">Projeto</figcaption>
+                    </figure>
+                    <figure class="gallery__item gallery__item--wide">
+                        <button class="media gallery__trigger" type="button" disabled>
+                        <img src="assets/images/gallery/imagem-05.webp" alt="Registro profissional" width="1200" height="800" loading="lazy" decoding="async">
+                        <span class="media__placeholder" aria-hidden="true">
+                            <svg class="media__icon"><use href="#i-image"/></svg>
+                            <span class="media__label">Registro profissional</span>
+                            <span class="media__path">gallery/imagem-05.webp</span>
+                        </span>
+                        </button>
+                        <figcaption class="gallery__caption">Registro profissional</figcaption>
+                    </figure>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================================================================
+         CONTATO
+         Os links de LinkedIn e GitHub são definidos em js/script.js (objeto PERFIL).
+         ================================================================== -->
+    <section class="section contact" id="contato" aria-labelledby="contato-titulo">
+        <div class="container contact__grid">
+            <div class="contact__intro">
+                <p class="eyebrow"><span class="eyebrow__index">08</span> Contato</p>
+                <h2 class="section-title" id="contato-titulo">Vamos conversar?</h2>
+                <p class="section-intro">
+                    Aberto a oportunidades e conversas sobre desenvolvimento de software, engenharia de dados, automação e
+                    gestão de projetos.
+                </p>
+                <svg class="contact__mark" aria-hidden="true"><use href="#av-mark"/></svg>
+            </div>
+
+            <ul class="contact__list">
+                <li>
+                    <a class="contact-card" href="mailto:vitoriosantos00@gmail.com">
+                        <svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>
+                        <span class="contact-card__label">E-mail</span>
+                        <span class="contact-card__value">vitoriosantos00@gmail.com</span>
+                    </a>
+                </li>
+                <li>
+                    <a class="contact-card" href="tel:+5579998788645">
+                        <svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>
+                        <span class="contact-card__label">Telefone</span>
+                        <span class="contact-card__value">(79) 99878-8645</span>
+                    </a>
+                </li>
+                <li>
+                    <a class="contact-card" href="https://www.instagram.com/vitoriosantos00/" target="_blank" rel="noopener noreferrer">
+                        <svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg>
+                        <span class="contact-card__label">Instagram <span class="visually-hidden">(abre em nova aba)</span></span>
+                        <span class="contact-card__value">@vitoriosantos00</span>
+                    </a>
+                </li>
+                <li>
+                    <a class="contact-card is-pending" data-social="linkedin">
+                        <svg class="icon" aria-hidden="true"><use href="#i-profile"/></svg>
+                        <span class="contact-card__label">LinkedIn</span>
+                        <span class="contact-card__value" data-social-value>Em breve</span>
+                    </a>
+                </li>
+                <li>
+                    <a class="contact-card is-pending" data-social="github">
+                        <svg class="icon" aria-hidden="true"><use href="#i-code"/></svg>
+                        <span class="contact-card__label">GitHub</span>
+                        <span class="contact-card__value" data-social-value>Em breve</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </section>
+</main>
+
+<!-- ======================================================================
+     FOOTER
+     ====================================================================== -->
+<footer class="site-footer">
+    <div class="container site-footer__grid">
+        <div class="site-footer__brand">
+            <svg class="site-footer__mark" aria-hidden="true"><use href="#av-mark"/></svg>
+            <p class="site-footer__name">Antônio Vitório</p>
+            <p class="site-footer__tag">Engenharia de Computação | Tecnologia e Dados</p>
+        </div>
+
+        <nav class="site-footer__nav" aria-label="Navegação do rodapé">
+            <h2 class="site-footer__heading">Navegação</h2>
+            <ul>
+                <li><a href="#inicio">Início</a></li>
+                <li><a href="#sobre">Sobre</a></li>
+                <li><a href="#experiencia">Experiência</a></li>
+                <li><a href="#softeam">SofTeam</a></li>
+                <li><a href="#projetos">Projetos</a></li>
+                <li><a href="#tecnologias">Tecnologias</a></li>
+                <li><a href="#formacao">Formação</a></li>
+                <li><a href="#contato">Contato</a></li>
+            </ul>
+        </nav>
+
+        <div class="site-footer__nav">
+            <h2 class="site-footer__heading">Contato e redes</h2>
+            <ul>
+                <li><a href="mailto:vitoriosantos00@gmail.com">vitoriosantos00@gmail.com</a></li>
+                <li><a href="https://www.instagram.com/vitoriosantos00/" target="_blank" rel="noopener noreferrer">Instagram <span class="visually-hidden">(abre em nova aba)</span></a></li>
+                <li data-social-item="linkedin" hidden><a data-social="linkedin">LinkedIn</a></li>
+                <li data-social-item="github" hidden><a data-social="github">GitHub</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="container site-footer__bottom">
+        <p>© <span data-year>2026</span> Antônio Vitório Silva dos Santos. Todos os direitos reservados.</p>
+        <a class="site-footer__top" href="#inicio">Voltar ao topo <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+</footer>
+
+<!-- ======================================================================
+     VISUALIZAÇÃO AMPLIADA DE IMAGENS (lightbox nativo com <dialog>)
+     ====================================================================== -->
+<dialog class="lightbox" aria-label="Visualização ampliada da imagem" data-lightbox>
+    <div class="lightbox__frame">
+        <img class="lightbox__img" src="data:," alt="" data-lightbox-img>
+        <p class="lightbox__caption" data-lightbox-caption></p>
+    </div>
+    <div class="lightbox__controls">
+        <button class="icon-button" type="button" data-lightbox-prev aria-label="Imagem anterior"><svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg></button>
+        <span class="lightbox__count" data-lightbox-count></span>
+        <button class="icon-button" type="button" data-lightbox-next aria-label="Próxima imagem"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+    </div>
+    <button class="icon-button lightbox__close" type="button" data-lightbox-close aria-label="Fechar visualização"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+</dialog>
+
+<!-- ======================================================================
+     DETALHES DO PROJETO (modal com navegação entre projetos)
+     ====================================================================== -->
+<dialog class="project-modal" aria-labelledby="modal-titulo" data-project-modal>
+    <div class="project-modal__inner">
+        <header class="project-modal__head">
+            <p class="project-modal__context" data-modal-context></p>
+            <h2 class="project-modal__title" id="modal-titulo" data-modal-title></h2>
+            <button class="icon-button" type="button" data-modal-close aria-label="Fechar detalhes do projeto"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+        </header>
+        <div class="project-modal__body">
+            <div class="project-modal__media" data-modal-media></div>
+            <p class="project-modal__desc" data-modal-desc></p>
+            <ul class="tags" data-modal-tags aria-label="Tecnologias"></ul>
+            <div data-modal-details></div>
+            <div class="project-modal__links" data-modal-links></div>
+        </div>
+        <footer class="project-modal__nav">
+            <button class="text-button" type="button" data-modal-prev><svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg> Projeto anterior</button>
+            <span class="project-modal__count" data-modal-count></span>
+            <button class="text-button" type="button" data-modal-next>Próximo projeto <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        </footer>
+    </div>
+</dialog>
+
+</body>
+</html>

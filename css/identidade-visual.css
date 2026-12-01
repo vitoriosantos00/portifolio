@@ -1,0 +1,127 @@
+/* ==========================================================================
+   IDENTIDADE VISUAL — Antônio Vitório
+   Conceito: "Engineering meets strategy"
+
+   Este arquivo concentra TODA a identidade visual do site: cores, fontes,
+   espaçamentos, bordas, sombras e movimento. As demais folhas de estilo
+   apenas consomem estas variáveis. Para mudar a aparência do site, altere
+   os valores abaixo.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Fontes auto-hospedadas (sem requisições a serviços externos)
+   Licença: SIL Open Font License 1.1 — ver assets/fonts/LICENSE-*.txt
+   -------------------------------------------------------------------------- */
+@font-face {
+    font-family: 'Space Grotesk';
+    src: url('../assets/fonts/space-grotesk-latin-var.woff2') format('woff2');
+    font-weight: 300 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Inter';
+    src: url('../assets/fonts/inter-latin-var.woff2') format('woff2');
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+:root {
+    /* ----- Cores principais ----- */
+    --color-primary: #14243A;          /* azul-marinho: identidade, fundos de destaque */
+    --color-primary-light: #243B55;    /* azul intermediário: superfícies secundárias */
+    --color-primary-deep: #0E1A2B;     /* variação mais profunda para footer */
+
+    /* ----- Destaque ----- */
+    --color-accent: #35A6A0;           /* verde-azulado: detalhes e chamadas (decorativo / sobre fundo escuro) */
+    --color-accent-strong: #1F7A75;    /* versão acessível para texto sobre fundo claro (contraste ≥ 4.5:1) */
+    --color-accent-soft: #A8D6D0;      /* tom suave: realces sobre fundo escuro */
+    --color-accent-tint: #E3F1EF;      /* fundo de etiquetas */
+
+    /* ----- Neutros ----- */
+    --color-background: #F5F6F4;
+    --color-surface: #FFFFFF;
+    --color-surface-dark: #E8ECEB;
+
+    /* ----- Textos ----- */
+    --color-text: #1D2936;
+    --color-text-muted: #5B6773;
+    --color-text-inverse: #F5F6F4;
+    --color-text-inverse-muted: #B4C2D0;
+
+    /* ----- Detalhes ----- */
+    --color-border: #DCE2E3;
+    --color-border-strong: #C5CED1;
+    --color-border-inverse: rgba(168, 214, 208, 0.18);
+    --color-grid-line: rgba(20, 36, 58, 0.055);
+    --color-grid-line-inverse: rgba(168, 214, 208, 0.07);
+    --color-accent-glow: rgba(53, 166, 160, 0.2);
+    --color-accent-line: rgba(53, 166, 160, 0.45);
+    --color-surface-inverse: rgba(36, 59, 85, 0.55);
+    --color-header-bg: rgba(245, 246, 244, 0.86);
+    --color-overlay: rgba(14, 26, 43, 0.65);
+    --color-overlay-solid: rgba(14, 26, 43, 0.96);
+
+    /* ----- Tipografia ----- */
+    --font-heading: 'Space Grotesk', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+
+    --text-xs: 0.75rem;
+    --text-sm: 0.875rem;
+    --text-base: 1rem;
+    --text-md: 1.125rem;
+    --text-lg: clamp(1.15rem, 1rem + 0.6vw, 1.375rem);
+    --text-xl: clamp(1.4rem, 1.15rem + 1vw, 1.875rem);
+    --text-2xl: clamp(1.85rem, 1.4rem + 2vw, 2.75rem);
+    --text-3xl: clamp(2.3rem, 1.6rem + 3.2vw, 4.25rem);
+
+    --leading-tight: 1.1;
+    --leading-snug: 1.3;
+    --leading-normal: 1.65;
+
+    --tracking-label: 0.14em;
+    --tracking-heading: -0.02em;
+
+    /* ----- Dimensões e espaçamento ----- */
+    --container-width: 1200px;
+    --container-padding: clamp(1.25rem, 4vw, 2.5rem);
+    --section-spacing: clamp(4rem, 8vw, 8rem);
+    --header-height: 4.25rem;
+
+    --space-2xs: 0.25rem;
+    --space-xs: 0.5rem;
+    --space-sm: 0.75rem;
+    --space-md: 1rem;
+    --space-lg: 1.5rem;
+    --space-xl: 2rem;
+    --space-2xl: 3rem;
+    --space-3xl: 4.5rem;
+
+    /* ----- Bordas ----- */
+    --radius-sm: 8px;
+    --radius-md: 16px;
+    --radius-lg: 24px;
+    --radius-pill: 999px;
+
+    /* ----- Sombras ----- */
+    --shadow-soft: 0 12px 35px rgba(20, 36, 58, 0.07);
+    --shadow-raised: 0 18px 50px rgba(20, 36, 58, 0.12);
+    --shadow-header: 0 6px 24px rgba(20, 36, 58, 0.05);
+    --shadow-focus: 0 0 0 3px var(--color-surface), 0 0 0 5px var(--color-accent-strong);
+
+    /* ----- Movimento ----- */
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    --duration-fast: 160ms;
+    --duration-base: 280ms;
+    --duration-slow: 700ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :root {
+        --duration-fast: 0ms;
+        --duration-base: 0ms;
+        --duration-slow: 0ms;
+    }
+}
