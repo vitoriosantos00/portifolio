@@ -1,6 +1,6 @@
 # Portfólio — Antônio Vitório Silva dos Santos
 
-Portfólio profissional de **Antônio Vitório**, estudante de Engenharia de Computação na Universidade Federal de Sergipe (UFS), com experiência em desenvolvimento de software, engenharia de dados, automação e gestão.
+Portfólio profissional de **Antônio Vitório**, estudante de Engenharia de Computação na Universidade Federal de Sergipe (UFS), com experiência em desenvolvimento de software, engenharia, arquitetura e análise de dados, automação e gestão.
 
 ## Objetivo
 
